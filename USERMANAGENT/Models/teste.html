@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Loja Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>TechStore</h1>
+        <div class="cart-status">Carrinho: <span id="cart-count">0</span> itens</div>
+    </header>
+
+    <main class="product-grid">
+        <!-- Produto 1 -->
+        <div class="product-card">
+            <img src="https://via.placeholder.com" alt="Smartphone">
+            <h3>Smartphone X</h3>
+            <p>R$ 1.999,00</p>
+            <button onclick="addToCart()">Comprar</button>
+        </div>
+
+        <!-- Produto 2 -->
+        <div class="product-card">
+            <img src="https://via.placeholder.com" alt="Fone de Ouvido">
+            <h3>Fone Bluetooth</h3>
+            <p>R$ 299,00</p>
+            <button onclick="addToCart()">Comprar</button>
+        </div>
+    </main>
+
+    <script>
+        let count = 0;
+        function addToCart() {
+            count++;
+            document.getElementById('cart-count').innerText = count;
+            alert("Produto adicionado ao carrinho!");
+        }
+    </script>
+</body>
+</html>
+
+<!-- Botão para abrir o carrinho -->
+<header>
+    <h1>TechStore</h1>
+    <div class="cart-icon" onclick="toggleCart()">
+        🛒 <span id="cart-count">0</span>
+    </div>
+</header>
+
+<!-- Aba Lateral do Carrinho -->
+<div id="cart-sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <h2>Seu Carrinho</h2>
+        <button class="close-btn" onclick="toggleCart()">×</button>
+    </div>
+    <div id="cart-items-list">
+        <!-- Itens aparecerão aqui dinamicamente -->
+        <p class="empty-msg">O carrinho está vazio.</p>
+    </div>
+    <div class="sidebar-footer">
+        <hr>
+        <p>Total: <strong>R$ <span id="cart-total">0,00</span></strong></p>
+        <button class="checkout-btn">Finalizar Compra</button>
+    </div>
+</div>
+
+<!-- Produto 1 -->
+<div class="product-card">
+    <img src="https://via.placeholder.com" alt="Smartphone">
+    <h3>Smartphone X</h3>
+    <p>R$ 1.999,00</p>
+    <!-- Note que passamos o nome entre aspas e o preço como número -->
+    <button onclick="addToCart('Smartphone X', 1999.00)">Comprar</button>
+</div>
+
+<!-- Produto 2 -->
+<div class="product-card">
+    <img src="https://via.placeholder.com" alt="Fone Bluetooth">
+    <h3>Fone Bluetooth</h3>
+    <p>R$ 299,00</p>
+    <button onclick="addToCart('Fone Bluetooth', 299.00)">Comprar</button>
+</div>
+
+<!-- Estrutura da Aba do Carrinho -->
+<div id="cart-sidebar" class="sidebar">
+    <div class="sidebar-header">
+        <h2>Seu Carrinho</h2>
+        <button class="close-btn" onclick="toggleCart()">×</button>
+    </div>
+
+    <!-- Onde os nomes dos produtos aparecem -->
+    <div id="cart-items-list">
+        <p class="empty-msg">O carrinho está vazio.</p>
+    </div>
+
+    <!-- Área da Soma Total -->
+    <div class="sidebar-footer">
+        <hr>
+        <div style="display: flex; justify-content: space-between; font-size: 1.2rem; margin-bottom: 15px;">
+            <span>Total:</span>
+            <strong>R$ <span id="cart-total">0,00</span></strong>
+        </div>
+        <button class="checkout-btn">Finalizar Compra</button>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+    let totalValue = 0; // Variável que armazena a soma total
+
+    function toggleCart() {
+        document.getElementById("cart-sidebar").classList.toggle("open");
+    }
+
+    function addToCart(name, price) {
+        // 1. Adiciona o produto à lista
+        cart.push({ name, price });
+
+        // 2. Soma o preço ao total acumulado
+        totalValue += price;
+
+        // 3. Atualiza a interface
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const list = document.getElementById("cart-items-list");
+        const totalDisplay = document.getElementById("cart-total");
+        const countDisplay = document.getElementById("cart-count");
+
+        // Atualiza a soma total formatada para Real (R$)
+        totalDisplay.innerText = totalValue.toLocaleString('pt-BR', { 
+            minimumFractionDigits: 2, 
+            maximumFractionDigits: 2 
+        });
+
+        // Atualiza o contador de itens
+        countDisplay.innerText = cart.length;
+
+        // Renderiza a lista de produtos
+        if (cart.length === 0) {
+            list.innerHTML = '<p class="empty-msg">O carrinho está vazio.</p>';
+        } else {
+            list.innerHTML = ""; 
+            cart.forEach((item) => {
+                list.innerHTML += `
+                    <div class="cart-item" style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                        <span>${item.name}</span>
+                        <strong>R$ ${item.price.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</strong>
+                    </div>`;
+            });
+        }
+    }
+</script>

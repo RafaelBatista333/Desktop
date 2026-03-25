@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<title>V.A.C - Vanguarda de Animais Comunitários</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="script.js"></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<link rel="canonical" href="https://seu-usuario.github.io/vac-app/">
+
+</a>
+
+</head>
+
+<body>
+
+<!-- TELA LOGIN / CADASTRO -->
+
+<section id="loginTela" class="ativa">
+
+<h1>V.A.C</h1>
+<p>Vanguarda de Animais Comunitários</p>
+
+<h2>Cadastro</h2>
+
+<select id="tipoUsuario">
+<option value="cliente">Cliente</option>
+<option value="funcionario">Funcionário</option>
+</select>
+
+<input type="text" placeholder="Nome">
+
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Senha">
+
+<button onclick="entrar()">Cadastrar / Entrar</button>
+
+<p onclick="mostrarApp()">Já tenho conta</p>
+
+</section>
+
+<!-- APP -->
+
+<div id="app">
+
+<header>
+
+<h2>V.A.C</h2>
+
+<nav>
+
+<button onclick="abrirAba('inicio')">Início</button>
+<button onclick="abrirAba('servicos')">Serviços</button>
+<button onclick="abrirAba('colaboradores')">Colaboradores</button>
+<button onclick="abrirAba('contato')">Contato</button>
+<button onclick="abrirAba('cadastro')">Cadastro</button>
+
+</nav>
+
+</header>
+
+<!-- INICIO -->
+
+<section id="inicio" class="aba">
+
+<h2>Mapa da Cidade</h2>
+
+<div id="mapa"></div>
+
+<h3>Animais registrados na comunidade</h3>
+
+<ul id="listaAnimais"></ul>
+
+<section id="loginTela" class="ativa">
+
+    <h1>V.A.C</h1>
+    <p>Vanguarda de Animais Comunitários</p>
+    
+    <h2>Cadastro</h2>
+    
+    <select id="tipoUsuario">
+    <option value="cliente">Cliente</option>
+    <option value="funcionario">Funcionário</option>
+    </select>
+    
+    <input type="text" placeholder="Nome">
+    
+    <input type="email" placeholder="Email">
+    
+    <input type="password" placeholder="Senha">
+    
+    <button onclick="entrar()">Cadastrar / Entrar</button>
+    
+    <p onclick="entrar()" style="cursor:pointer;">Já tenho conta</p>
+    
+    </section>
+
+</section>
+
+<!-- SERVIÇOS -->
+
+<section id="servicos" class="aba">
+
+<h2>Como funciona o atendimento</h2>
+
+<p>1️⃣ O cliente relata o animal no aplicativo.</p>
+
+<p>2️⃣ Funcionários recebem a localização.</p>
+
+<p>3️⃣ Um profissional se desloca até o local.</p>
+
+<p>4️⃣ O animal recebe atendimento ou encaminhamento.</p>
+
+<p>Esse processo ajuda a proteger animais domésticos e silvestres da comunidade.</p>
+
+</section>
+
+<!-- COLABORADORES -->
+
+<section id="colaboradores" class="aba">
+
+<h2>ONGs e parceiros</h2>
+
+<ul>
+
+<li>:contentReference[oaicite:1]{index=1}</li>
+
+<li>:contentReference[oaicite:2]{index=2}</li>
+
+<li>:contentReference[oaicite:3]{index=3}</li>
+
+<li>:contentReference[oaicite:4]{index=4}</li>
+
+</ul>
+
+</section>
+
+<!-- CONTATO -->
+
+<section id="contato" class="aba">
+
+<h2>Contato</h2>
+
+<p>Telefone comercial:</p>
+
+<p>(11) 4002-8922</p>
+
+<p>Atendimento: 24 horas</p>
+
+</section>
+
+<!-- CADASTRO ANIMAL -->
+
+<section id="cadastro" class="aba">
+
+<h2>Relatar Animal</h2>
+
+<form id="formAnimal">
+
+<input type="text" id="nomeAnimal" placeholder="Nome do animal">
+
+<select id="especie">
+
+<option>Cachorro</option>
+<option>Gato</option>
+<option>Silvestre</option>
+
+</select>
+
+<input type="text" id="localAnimal" placeholder="Local onde vive">
+
+<select id="saudeAnimal">
+
+<option>Saudável</option>
+<option>Ferido</option>
+<option>Doente</option>
+
+</select>
+
+<textarea id="descAnimal" placeholder="Descrição"></textarea>
+
+<button type="submit">Registrar</button>
+
+</form>
+
+</section>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

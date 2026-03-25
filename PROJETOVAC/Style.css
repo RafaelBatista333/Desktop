@@ -1,0 +1,63 @@
+body{
+
+    font-family:Arial;
+    margin:0;
+    background:#f2f2f2;
+    
+    }
+    
+    #app{
+    
+    display:none;
+    
+    }
+    
+    header{
+    
+    background:#2c3e50;
+    color:white;
+    padding:10px;
+    text-align:center;
+    
+    }
+    
+    nav button{
+    
+    padding:10px;
+    margin:5px;
+    border:none;
+    background:#27ae60;
+    color:white;
+    cursor:pointer;
+    
+    }
+    
+    .aba{
+    
+    display:none;
+    padding:20px;
+    
+    }
+    
+    #loginTela{
+    
+    text-align:center;
+    padding:40px;
+    
+    }
+    
+    input,select,textarea{
+    
+    display:block;
+    margin:10px auto;
+    padding:8px;
+    width:250px;
+    
+    }
+    
+    #mapa{
+    
+    height:300px;
+    margin-top:10px;
+    
+    }
